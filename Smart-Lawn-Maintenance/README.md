@@ -509,12 +509,9 @@ Possible future improvements include:
 
 ---
 
-# Project Ownership and Credits
+# Project Maintainer
 
-**Author / repository owner / project maintainer:** Shah Sobiya  
-**Original implementation credited in the supplied source project:** Inam Ul Haq Baba
-
-The Android package namespace (`com.inam.smartlawnmaintenance`) is retained from the supplied source code to avoid breaking application references. It can be renamed separately if needed, but that requires coordinated changes across the Android source files and Gradle configuration.
+**Shah Sobiya**
 
 # Conclusion
 
