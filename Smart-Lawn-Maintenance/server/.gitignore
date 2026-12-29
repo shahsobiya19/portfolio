@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+yolov9/yolov9_env310/
+yolov9/yolov9_export_env/
+
+# Uploaded images
+uploads/
+
+# Results
+results/
+
+# YOLO dataset
+yolov9/dataset/
+yolov9/dataset.zip
+# YOLO training/inference outputs
+yolov9/runs/
+# YOLO cache files
+yolov9/*.cache
+yolov9/**/*.cache
+
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+fastapi==0.139.0
+uvicorn==0.49.0
+python-multipart==0.0.32
+
+opencv-python==5.0.0.93
+pillow==12.3.0
+numpy==2.2.6
+pandas==2.3.3
+
+requests==2.34.2
+ipython==8.39.0
+psutil==7.2.2
+PyYAML>=5.3.1
+scipy>=1.4.1
+matplotlib>=3.2.2
+tqdm>=4.64.0
+gitpython
+thop>=0.1.1
+seaborn>=0.11.0
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.12.1+cpu
+torchvision==0.27.1+cpu

@@ -1,0 +1,77 @@
+# =========================
+# Android Studio
+# =========================
+
+android-app/**/.gradle/
+android-app/**/.idea/
+android-app/**/build/
+android-app/**/local.properties
+android-app/**/*.iml
+
+
+# =========================
+# Python virtual environments
+# =========================
+
+server/venv/
+server/.venv/
+server/yolov9_env/
+server/yolov9_env310/
+server/yolov9_export_env/
+
+
+# =========================
+# Python cache
+# =========================
+
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+
+# =========================
+# Temporary uploaded images
+# =========================
+
+server/uploads/*
+!server/uploads/.gitkeep
+
+
+# =========================
+# Generated results
+# =========================
+
+server/results/
+
+
+# =========================
+# YOLO training data
+# =========================
+
+server/dataset/
+server/yolov9/dataset/
+server/yolov9/runs/
+
+
+# =========================
+# Large/unnecessary model files
+# =========================
+
+server/yolov9/yolov9-s-converted.pt
+server/yolov9/*.zip
+
+
+# =========================
+# VS Code
+# =========================
+
+.vscode/
+
+
+# =========================
+# Operating system files
+# =========================
+
+.DS_Store
+Thumbs.db
