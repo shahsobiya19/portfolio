@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PRNU-based device identification using image noise features, GLCM texture analysis and machine learning classifiers.">
+  <title>PRNU-Based Device Identification | Sobiya</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b30;
+      --text: #eef2ff;
+      --muted: #aab5ce;
+      --accent: #8b9cff;
+      --line: #27334d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, Segoe UI, Arial, sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    .nav {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .back {
+      font-size: .95rem;
+    }
+
+    .hero {
+      padding: 76px 0 52px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.12;
+      max-width: 850px;
+      margin: 14px 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .tags span {
+      border: 1px solid var(--line);
+      background: #10182b;
+      padding: 7px 13px;
+      border-radius: 30px;
+      color: #d7def3;
+      font-size: .86rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 54px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 12px 0 38px;
+    }
+
+    .section h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .feature-list span {
+      padding: 9px 13px;
+      background: #0d1528;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #dce4ff;
+    }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      background: #111a2e;
+      border-radius: 0 12px 12px 0;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .cta {
+      margin: 30px 0 70px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(120deg, #17213b, #11182a);
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b1020;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 10px;
+      margin: 8px 10px 0 0;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media(max-width: 700px) {
+      .grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .nav .wrap {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      Sobiya<span style="color:var(--accent)">.</span>
+    </a>
+
+    <a class="back" href="index.html#projects">
+      ← Back to Portfolio
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="hero wrap">
+
+    <div class="eyebrow">
+      Machine Learning · Digital Image Forensics
+    </div>
+
+    <h1>PRNU-Based Device Identification</h1>
+
+    <p class="lead">
+      An image-forensics project exploring whether statistical and
+      texture characteristics extracted from image noise can help
+      classify the device source of a digital image.
+    </p>
+
+    <div class="tags">
+      <span>Python</span>
+      <span>OpenCV</span>
+      <span>NumPy</span>
+      <span>scikit-image</span>
+      <span>scikit-learn</span>
+      <span>Machine Learning</span>
+    </div>
+
+  </section>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="wrap grid">
+
+    <article class="card">
+      <h2>Project Overview</h2>
+      <p>
+        The project extracts a noise residual from grayscale images
+        using wavelet denoising. It then calculates statistical and
+        GLCM texture features and uses machine-learning classifiers
+        to evaluate device-related classification.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>Objective</h2>
+      <p>
+        To investigate the use of Photo-Response Non-Uniformity
+        (PRNU)-related image noise, together with texture descriptors,
+        as features for identifying the source device or manufacturer
+        of an image.
+      </p>
+    </article>
+
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="section wrap">
+
+    <h2>Methodology</h2>
+
+    <p class="section-intro">
+      The implementation is organized as a feature-extraction
+      and classification workflow.
+    </p>
+
+    <div class="steps">
+
+      <article class="step">
+        <h3>Image Preparation</h3>
+        <p>
+          Images are loaded in grayscale and resized to
+          512 × 512 pixels before feature extraction.
+        </p>
+      </article>
+
+      <article class="step">
+        <h3>Noise Residual Extraction</h3>
+        <p>
+          Wavelet denoising is applied, then the denoised image
+          is subtracted from the original to obtain a noise residual.
+        </p>
+      </article>
+
+      <article class="step">
+        <h3>Feature Calculation</h3>
+        <p>
+          Statistical and GLCM-based descriptors are calculated
+          from the extracted residual.
+        </p>
+      </article>
+
+      <article class="step">
+        <h3>Dataset Preparation</h3>
+        <p>
+          Feature CSV files are combined into a merged dataset
+          for the classification stage.
+        </p>
+      </article>
+
+      <article class="step">
+        <h3>Model Training and Validation</h3>
+        <p>
+          Multiple classifiers are included in the evaluation
+          pipeline using stratified five-fold cross-validation.
+        </p>
+      </article>
+
+      <article class="step">
+        <h3>Metric Evaluation</h3>
+        <p>
+          Accuracy, macro precision, macro recall and macro
+          F1-score are used as evaluation metrics.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section wrap">
+
+    <h2>Extracted Features</h2>
+
+    <p class="section-intro">
+      The scripts calculate the following six numerical descriptors:
+    </p>
+
+    <div class="feature-list">
+      <span>Mean</span>
+      <span>Standard Deviation</span>
+      <span>Energy</span>
+      <span>GLCM Contrast</span>
+      <span>GLCM Homogeneity</span>
+      <span>GLCM Correlation</span>
+    </div>
+
+  </section>
+
+  <!-- MACHINE LEARNING MODELS -->
+  <section class="section wrap grid">
+
+    <article class="card">
+      <h2>Machine-Learning Models</h2>
+
+      <ul>
+        <li>K-Nearest Neighbors (KNN)</li>
+        <li>Support Vector Machine (SVM)</li>
+        <li>Gaussian Naive Bayes</li>
+        <li>Decision Tree</li>
+        <li>Random Forest</li>
+        <li>AdaBoost</li>
+        <li>XGBoost (optional, if installed)</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Dataset Snapshot</h2>
+
+      <ul>
+        <li>3,883 rows in the merged CSV</li>
+        <li>13 columns, including feature and label fields</li>
+        <li>859 distinct filename values</li>
+        <li>Four distinct manufacturer labels are present</li>
+        <li>Six distinct model labels are present</li>
+      </ul>
+
+      <div class="note">
+        The classification script currently uses
+        <strong>Manufacturer</strong> as its target label.
+        Some label fields in the supplied CSV contain missing
+        values, so dataset cleaning and label validation are
+        important before interpreting model performance.
+      </div>
+    </article>
+
+  </section>
+
+  <!-- EVALUATION -->
+  <section class="section wrap">
+
+    <h2>Evaluation Approach</h2>
+
+    <p class="section-intro">
+      The model script uses StratifiedKFold with five splits,
+      shuffling enabled and a fixed random state. It evaluates
+      accuracy, macro-averaged precision, macro-averaged recall
+      and macro-averaged F1-score.
+    </p>
+
+  </section>
+
+  <!-- SOURCE CODE AND DOWNLOAD -->
+  <section class="wrap cta">
+
+    <h2>Source Code</h2>
+
+    <p class="section-intro">
+      Explore the complete PRNU-Based Device Identification project,
+      including Python source files, dataset and documentation.
+    </p>
+
+    <a class="button"
+       href="https://github.com/shahsobiya19/PRNU-Device-Identification"
+       target="_blank"
+       rel="noopener noreferrer">
+      View Source Code ↗
+    </a>
+
+    <a class="button secondary"
+       href="https://github.com/shahsobiya19/PRNU-Device-Identification/archive/refs/heads/main.zip">
+      Download Complete Project ↓
+    </a>
+
+    <a class="button secondary" href="index.html#projects">
+      Back to Projects
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Shah Sobiya · PRNU-Based Device Identification
+  </div>
+</footer>
+
+</body>
+</html>
