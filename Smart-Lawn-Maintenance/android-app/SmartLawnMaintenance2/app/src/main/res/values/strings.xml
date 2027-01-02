@@ -1,0 +1,19 @@
+<resources>
+
+    <string name="app_name">Smart Lawn Maintenance</string>
+
+    <string name="subtitle">Automated Lawn Weed Detection</string>
+
+    <string name="open_camera">Open Camera</string>
+
+    <string name="select_gallery">Select from Gallery</string>
+
+    <string name="detect_weeds">Detect Weeds</string>
+
+    <string name="image_preview">Image Preview</string>
+
+    <string name="waiting">Waiting for image...</string>
+
+    <string name="result">Result</string>
+
+</resources>
